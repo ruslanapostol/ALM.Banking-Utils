@@ -1,0 +1,37 @@
+package dev.andrylat.bankingutils.card;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class CardValidatorTest {
+
+    private final CardValidator validator = new CardValidator();
+
+    @Test
+    void validate_whenNumberIsTooShort_returnsInvalidLengthError() {
+        String userInput = "43211234123412";
+
+        ValidationResult actual = validator.validate(userInput);
+
+        assertTrue(actual.errors().contains(ValidationError.INVALID_LENGTH));
+    }
+
+    @Test
+    void validate_whenNumberIsTooLong_returnsInvalidLengthError() {
+        String userInput = "51231234123423456";
+
+        ValidationResult actual = validator.validate(userInput);
+
+        assertTrue(actual.errors().contains(ValidationError.INVALID_LENGTH));
+    }
+
+    @Test
+    void validate_whenNumberContainsSpaces_doesNotReturnInvalidLengthError() {
+        String userInput = "5523 3456 3456 6753";
+
+        ValidationResult actual = validator.validate(userInput);
+
+        assertFalse(actual.errors().contains(ValidationError.INVALID_LENGTH));
+    }
+}
