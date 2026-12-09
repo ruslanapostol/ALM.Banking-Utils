@@ -10,10 +10,26 @@ public class CardValidator {
     public ValidationResult validate(String userInput) {
         String cardNumber = userInput.replace(" ", "");
         List<ValidationError> errors = new ArrayList<>();
-        if (cardNumber.length() != CARD_NUMBER_LENGTH) {
+        if (!hasValidLength(cardNumber)) {
             errors.add(ValidationError.INVALID_LENGTH);
+        }
+        if (!containsOnlyDigits(cardNumber)) {
+            errors.add(ValidationError.NON_DIGIT_CHARACTERS);
         }
 
         return new ValidationResult(null, errors);   // TODO: determine payment system (slice 3)
+    }
+
+    private static boolean hasValidLength(String cardNumber) {
+        return cardNumber.length() == CARD_NUMBER_LENGTH;
+    }
+
+    private static boolean containsOnlyDigits(String cardNumber) {
+        for (char c : cardNumber.toCharArray()) {
+            if (!Character.isDigit(c)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
