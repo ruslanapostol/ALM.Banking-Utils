@@ -2,6 +2,7 @@ package dev.andrylat.bankingutils.card;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class CardValidator {
 
@@ -10,6 +11,7 @@ public class CardValidator {
     public ValidationResult validate(String userInput) {
         String cardNumber = userInput.replace(" ", "");
         List<ValidationError> errors = new ArrayList<>();
+
         if (!hasValidLength(cardNumber)) {
             errors.add(ValidationError.INVALID_LENGTH);
         }
@@ -17,7 +19,12 @@ public class CardValidator {
             errors.add(ValidationError.NON_DIGIT_CHARACTERS);
         }
 
-        return new ValidationResult(null, errors);   // TODO: determine payment system (slice 3)
+        Optional<PaymentSystem> paymentSystem = PaymentSystem.fromCardNumber(cardNumber);
+        if (paymentSystem.isEmpty()) {
+            errors.add(ValidationError.UNKNOWN_PAYMENT_SYSTEM);
+        }
+
+        return new ValidationResult(paymentSystem.orElse(null), errors);
     }
 
     private static boolean hasValidLength(String cardNumber) {

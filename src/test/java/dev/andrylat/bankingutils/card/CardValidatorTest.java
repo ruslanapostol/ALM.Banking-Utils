@@ -3,6 +3,8 @@ package dev.andrylat.bankingutils.card;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class CardValidatorTest {
@@ -60,6 +62,60 @@ class CardValidatorTest {
             ValidationResult actual = validator.validate(userInput);
 
             assertFalse(actual.errors().contains(ValidationError.NON_DIGIT_CHARACTERS));
+        }
+    }
+
+    @Nested
+    class PaymentSystemRule {
+
+        @Test
+        void validate_whenNumberStartsWithUnknownPrefix_returnsUnknownPaymentSystemError() {
+            String userInput = "6612 3333 1234 5487";
+
+            ValidationResult actual = validator.validate(userInput);
+
+            assertTrue(actual.errors().contains(ValidationError.UNKNOWN_PAYMENT_SYSTEM));
+        }
+
+        @Test
+        void validate_whenNumberStartsWith4_returnsVisa() {
+            String userInput = "4123 5123 6123 7821";
+            PaymentSystem expected = PaymentSystem.VISA;
+
+            ValidationResult actual = validator.validate(userInput);
+
+            assertEquals(expected, actual.paymentSystem());
+        }
+    }
+
+    @Nested
+    class TaskExamples {
+
+        @Test
+        void validate_whenNumberIsValid_returnsVisaAndNoErrors() {
+            String userInput = "4234 1234 1234 1234";
+            ValidationResult expected = new ValidationResult(PaymentSystem.VISA, List.of());
+
+            ValidationResult actual = validator.validate(userInput);
+
+            assertEquals(expected, actual);
+        }
+
+        @Test
+        void validate_whenNumberIsShortWithLettersAndUnknownPrefix_returnsAllErrors() {
+            String userInput = "1234xzyq1111";
+            ValidationResult expected = new ValidationResult(
+                    null,
+                    List.of(
+                            ValidationError.INVALID_LENGTH,
+                            ValidationError.NON_DIGIT_CHARACTERS,
+                            ValidationError.UNKNOWN_PAYMENT_SYSTEM)
+            );
+
+            ValidationResult actual = validator.validate(userInput);
+
+            assertEquals(expected, actual);
+
         }
     }
 
