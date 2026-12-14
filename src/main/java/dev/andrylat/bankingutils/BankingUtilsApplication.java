@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 public class BankingUtilsApplication {
     public static void main(String[] args) {
-        System.out.println("Hello. Enter card number for validation:");
+        System.out.println("Hi! Please type in your card number for validation:");
 
         Scanner scanner = new Scanner(System.in);
         String cardNumber = scanner.nextLine();
