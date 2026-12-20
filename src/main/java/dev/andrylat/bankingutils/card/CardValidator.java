@@ -9,7 +9,8 @@ public class CardValidator {
     private static final int CARD_NUMBER_LENGTH = 16;
 
     public ValidationResult validate(String userInput) {
-        String cardNumber = userInput.replace(" ", "");
+        String cardNumber = normalize(userInput);
+
         List<ValidationError> errors = new ArrayList<>();
 
         if (!hasValidLength(cardNumber)) {
@@ -25,6 +26,10 @@ public class CardValidator {
         }
 
         return new ValidationResult(paymentSystem.orElse(null), errors);
+    }
+
+    private static String normalize(String userInput) {
+        return userInput.replace(" ", "");
     }
 
     private static boolean hasValidLength(String cardNumber) {
