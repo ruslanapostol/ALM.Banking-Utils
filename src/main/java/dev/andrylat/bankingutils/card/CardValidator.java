@@ -19,6 +19,9 @@ public class CardValidator {
         if (!containsOnlyDigits(cardNumber)) {
             errors.add(ValidationError.NON_DIGIT_CHARACTERS);
         }
+        if (containsOnlyDigits(cardNumber) && !LuhnChecksum.isValid(cardNumber)) {
+            errors.add(ValidationError.INVALID_CHECKSUM);
+        }
 
         Optional<PaymentSystem> paymentSystem = PaymentSystem.fromCardNumber(cardNumber);
         if (paymentSystem.isEmpty()) {
