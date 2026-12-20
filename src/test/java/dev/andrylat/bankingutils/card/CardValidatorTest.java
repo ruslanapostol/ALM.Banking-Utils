@@ -89,11 +89,25 @@ class CardValidatorTest {
     }
 
     @Nested
+    class ChecksumRule {
+
+        @Test
+        void validate_whenChecksumIsWrong_returnsInvalidChecksumError() {
+            String userInput = "4111 1111 1111 1112";
+
+            ValidationResult actual = validator.validate(userInput);
+
+            assertTrue(actual.errors().contains(ValidationError.INVALID_CHECKSUM));
+        }
+
+    }
+
+    @Nested
     class TaskExamples {
 
         @Test
         void validate_whenNumberIsValid_returnsVisaAndNoErrors() {
-            String userInput = "4234 1234 1234 1234";
+            String userInput = "4111 1111 1111 1111";
             ValidationResult expected = new ValidationResult(PaymentSystem.VISA, List.of());
 
             ValidationResult actual = validator.validate(userInput);
@@ -118,6 +132,4 @@ class CardValidatorTest {
 
         }
     }
-
-
 }
