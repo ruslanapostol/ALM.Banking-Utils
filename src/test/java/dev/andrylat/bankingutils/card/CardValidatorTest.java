@@ -78,6 +78,15 @@ class CardValidatorTest {
         }
 
         @Test
+        void validate_whenNumberStartsWithUnknownPrefixAndCorrectChecksum_returnsOnlyUnknownPaymentSystemError() {
+            String userInput = "1111 1111 1111 1117";
+
+            ValidationResult actual = validator.validate(userInput);
+
+            assertEquals(List.of(ValidationError.UNKNOWN_PAYMENT_SYSTEM), actual.errors());
+        }
+
+        @Test
         void validate_whenNumberStartsWith4_returnsVisa() {
             String userInput = "4123 5123 6123 7821";
             PaymentSystem expected = PaymentSystem.VISA;
