@@ -4,7 +4,7 @@ public enum ValidationError {
     INVALID_LENGTH("Length should be 16 symbols"),
     NON_DIGIT_CHARACTERS("Number should contain only digits"),
     UNKNOWN_PAYMENT_SYSTEM("Payment System can't be determined"),
-    INVALID_CHECKSUM("system unknown");
+    INVALID_CHECKSUM("Checksum is invalid");
 
     private final String message;
 
