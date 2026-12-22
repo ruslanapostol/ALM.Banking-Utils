@@ -141,4 +141,16 @@ class CardValidatorTest {
 
         }
     }
+
+    @Test
+    void validate_whenArrayOfCardNumbers_returnsExpectedErrors() {
+        String[] cardNumbers = {"4111 1111 1111 1111", "4111 1111 1111 1112", "1111 1111 1111 1117"};
+        ValidationError[][] expectedErrors = {{}, {ValidationError.INVALID_CHECKSUM}, {ValidationError.UNKNOWN_PAYMENT_SYSTEM}};
+
+        for (int i = 0; i < cardNumbers.length; i++) {
+            ValidationResult actual = validator.validate(cardNumbers[i]);
+            assertEquals(List.of(expectedErrors[i]), actual.errors());
+        }
+    }
+
 }
