@@ -78,6 +78,15 @@ class CardValidatorTest {
         }
 
         @Test
+        void validate_whenNumberStartsWithUnknownPrefixAndCorrectChecksum_returnsOnlyUnknownPaymentSystemError() {
+            String userInput = "1111 1111 1111 1117";
+
+            ValidationResult actual = validator.validate(userInput);
+
+            assertEquals(List.of(ValidationError.UNKNOWN_PAYMENT_SYSTEM), actual.errors());
+        }
+
+        @Test
         void validate_whenNumberStartsWith4_returnsVisa() {
             String userInput = "4123 5123 6123 7821";
             PaymentSystem expected = PaymentSystem.VISA;
@@ -89,11 +98,25 @@ class CardValidatorTest {
     }
 
     @Nested
+    class ChecksumRule {
+
+        @Test
+        void validate_whenChecksumIsWrong_returnsInvalidChecksumError() {
+            String userInput = "4111 1111 1111 1112";
+
+            ValidationResult actual = validator.validate(userInput);
+
+            assertTrue(actual.errors().contains(ValidationError.INVALID_CHECKSUM));
+        }
+
+    }
+
+    @Nested
     class TaskExamples {
 
         @Test
         void validate_whenNumberIsValid_returnsVisaAndNoErrors() {
-            String userInput = "4234 1234 1234 1234";
+            String userInput = "4111 1111 1111 1111";
             ValidationResult expected = new ValidationResult(PaymentSystem.VISA, List.of());
 
             ValidationResult actual = validator.validate(userInput);
@@ -119,5 +142,15 @@ class CardValidatorTest {
         }
     }
 
+    @Test
+    void validate_whenArrayOfCardNumbers_returnsExpectedErrors() {
+        String[] cardNumbers = {"4111 1111 1111 1111", "4111 1111 1111 1112", "1111 1111 1111 1117"};
+        ValidationError[][] expectedErrors = {{}, {ValidationError.INVALID_CHECKSUM}, {ValidationError.UNKNOWN_PAYMENT_SYSTEM}};
+
+        for (int i = 0; i < cardNumbers.length; i++) {
+            ValidationResult actual = validator.validate(cardNumbers[i]);
+            assertEquals(List.of(expectedErrors[i]), actual.errors());
+        }
+    }
 
 }
