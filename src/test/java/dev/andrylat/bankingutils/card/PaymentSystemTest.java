@@ -128,5 +128,4 @@ class PaymentSystemTest {
         assertEquals(expected, actual);
     }
 
-
 }
