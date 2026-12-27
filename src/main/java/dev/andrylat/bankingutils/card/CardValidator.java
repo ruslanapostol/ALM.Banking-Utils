@@ -23,12 +23,13 @@ public class CardValidator {
             errors.add(ValidationError.INVALID_CHECKSUM);
         }
 
-        Optional<PaymentSystem> paymentSystem = PaymentSystem.fromCardNumber(cardNumber);
-        if (paymentSystem.isEmpty()) {
+        Optional<PaymentSystem> foundPaymentSystem = PaymentSystem.fromCardNumber(cardNumber);
+        if (foundPaymentSystem.isEmpty()) {
             errors.add(ValidationError.UNKNOWN_PAYMENT_SYSTEM);
         }
 
-        return new ValidationResult(paymentSystem.orElse(null), errors);
+        PaymentSystem paymentSystem = foundPaymentSystem.orElse(null);
+        return new ValidationResult(paymentSystem, errors);
     }
 
     private static String normalize(String userInput) {
