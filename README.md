@@ -1,6 +1,7 @@
 # ALM.Banking-Utils
 
-A Java console application that checks card number validity and prints the payment system for a valid card or a list of errors for an invalid one.
+A Java console application that checks card number validity and prints the payment system for a valid card or a list of
+errors for an invalid one.
 
 ## Features
 
@@ -15,8 +16,15 @@ A Java console application that checks card number validity and prints the payme
 
 * Visa: starts with "4"
 * Mastercard: starts with "51", "52", "53", "54", "55"
+* JCB: starts with "35"
+* American Express: starts with "34", "37"
+* Diners Club: starts with "36", "38"
+* Discover: starts with "6011", "65"
 
 Card number length: 16 digits
+
+Note: American Express 15-digit cards and Diners Club 14-digit cards are not supported yet.
+The app shows an error for them.
 
 ## Requirements
 
