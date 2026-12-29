@@ -6,7 +6,7 @@ import java.util.Optional;
 
 public class CardValidator {
 
-    private static final int CARD_NUMBER_LENGTH = 16;
+    static final int CARD_NUMBER_LENGTH = 16;
 
     public ValidationResult validate(String userInput) {
         String cardNumber = normalize(userInput);
