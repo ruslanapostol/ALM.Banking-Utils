@@ -6,9 +6,17 @@ A Java console application that checks card number validity and prints the payme
 
 * Check that the card number is 16 characters long (spaces are ignored)
 * Check that the number contains only digits
+* Check that the checksum is valid (Luhn algorithm)
 * Check that the payment system is either Visa or Mastercard
 * Validate several card numbers in one run
 * Type `exit` to quit the program
+
+## Supported payment systems
+
+* Visa: starts with "4"
+* Mastercard: starts with "51", "52", "53", "54", "55"
+
+Card number length: 16 digits
 
 ## Requirements
 
@@ -31,7 +39,7 @@ A valid card, an invalid card, and the `exit` command in one run:
 
 ```
 Hi! Please type in your card number for validation, or "exit" to quit:
-4234 1234 1234 1234
+4111 1111 1111 1111
 Card is valid. Payment System is "VISA".
 Hi! Please type in your card number for validation, or "exit" to quit:
 1234zxq234
